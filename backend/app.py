@@ -103,5 +103,6 @@ def api_generate_plan():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    logger.info(f"Starting StudyPilot Flask Server on port {port}...")
-    app.run(host="0.0.0.0", port=port, debug=True)
+    is_debug = os.environ.get("FLASK_ENV") == "development"
+    logger.info(f"Starting StudyPilot Flask Server on host 0.0.0.0, port {port}...")
+    app.run(host="0.0.0.0", port=port, debug=is_debug)
