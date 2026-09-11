@@ -1,0 +1,252 @@
+.revision-container {
+  padding: 2rem 0 4rem 0;
+  max-width: 900px;
+}
+
+.revision-header-card {
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.revision-main-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.revision-subtext {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.planner-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.select-dropdown {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.btn-generate-plan {
+  width: 100%;
+  padding: 0.95rem;
+  font-size: 1rem;
+}
+
+.planner-loading-card {
+  padding: 4rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.summary-bar {
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.plan-topic-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.plan-meta-stats {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.plan-meta-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.overall-progress-wrap {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+.progress-text-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.progress-val {
+  color: var(--accent-primary);
+}
+
+.days-timeline-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.day-card {
+  padding: 1.75rem;
+}
+
+.day-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.85rem;
+}
+
+.day-pill {
+  background: var(--accent-gradient);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.05em;
+}
+
+.day-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.session-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.session-item:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  background: var(--bg-card-hover);
+}
+
+.session-item.completed {
+  opacity: 0.6;
+  background: rgba(18, 24, 43, 0.4);
+}
+
+.session-item.completed .session-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.checkbox-wrap {
+  margin-top: 0.15rem;
+}
+
+.check-icon.checked {
+  color: var(--success);
+}
+
+.check-icon.unchecked {
+  color: var(--text-muted);
+}
+
+.session-content {
+  flex: 1;
+}
+
+.session-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.session-time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.priority-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+}
+
+.priority-high {
+  background: rgba(248, 113, 113, 0.15);
+  color: #FCA5A5;
+}
+
+.priority-medium {
+  background: rgba(251, 191, 36, 0.15);
+  color: #FDE047;
+}
+
+.priority-low {
+  background: rgba(52, 211, 153, 0.15);
+  color: #6EE7B7;
+}
+
+.session-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.plan-actions-wrap {
+  margin-top: 1rem;
+}
+
+.btn-study-link {
+  padding: 0.85rem 1.75rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .planner-form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .summary-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .overall-progress-wrap {
+    width: 100%;
+  }
+}
