@@ -2,7 +2,7 @@
  * API Client for StudyPilot Flask REST API
  */
 
-const API_BASE = ''; // Uses Vite proxy configured in vite.config.js for '/api'
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export async function checkHealth() {
   try {
