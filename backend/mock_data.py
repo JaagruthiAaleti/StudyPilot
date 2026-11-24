@@ -663,17 +663,23 @@ def normalize_topic_key(topic: str) -> str:
     """Normalize topic string for lookups."""
     if not topic:
         return ""
-    return topic.strip().lower().replace("-", "—")
+    # Normalize all dash variants (em-dash, en-dash, hyphen) to a standard separator
+    result = topic.strip().lower()
+    result = result.replace("\u2014", " ").replace("\u2013", " ").replace("-", " ")
+    # Collapse multiple spaces
+    result = " ".join(result.split())
+    return result
 
 
 def generate_fallback_study(topic: str, difficulty: str = "Intermediate", mode: str = "Learn") -> dict:
     """Return pre-built mock or dynamically generated study material for any topic."""
     norm = normalize_topic_key(topic)
     
-    # Direct match
-    for key in MOCK_STUDY_DATASETS:
-        if key in norm or norm in key:
-            data = MOCK_STUDY_DATASETS[key].copy()
+    # Direct match against pre-built datasets
+    for key, value in MOCK_STUDY_DATASETS.items():
+        norm_key = normalize_topic_key(key)
+        if norm_key in norm or norm in norm_key:
+            data = value.copy()
             data["difficulty"] = difficulty
             data["mode"] = mode
             return data
@@ -807,17 +813,23 @@ def normalize_topic_key(topic: str) -> str:
     """Normalize topic string for lookups."""
     if not topic:
         return ""
-    return topic.strip().lower().replace("-", "—")
+    # Normalize all dash variants (em-dash, en-dash, hyphen) to a standard separator
+    result = topic.strip().lower()
+    result = result.replace("—", " ").replace("–", " ").replace("-", " ")
+    # Collapse multiple spaces
+    result = " ".join(result.split())
+    return result
 
 
 def generate_fallback_study(topic: str, difficulty: str = "Intermediate", mode: str = "Learn") -> dict:
     """Return pre-built mock or dynamically generated study material for any topic."""
     norm = normalize_topic_key(topic)
     
-    # Direct match
-    for key in MOCK_STUDY_DATASETS:
-        if key in norm or norm in key:
-            data = MOCK_STUDY_DATASETS[key].copy()
+    # Direct match against pre-built datasets
+    for key, value in MOCK_STUDY_DATASETS.items():
+        norm_key = normalize_topic_key(key)
+        if norm_key in norm or norm in norm_key:
+            data = value.copy()
             data["difficulty"] = difficulty
             data["mode"] = mode
             return data
@@ -880,9 +892,10 @@ def generate_fallback_quiz(topic: str, difficulty: str = "Intermediate") -> dict
     """Return pre-built mock or dynamically generated professor-level 5-question quiz for any topic."""
     norm = normalize_topic_key(topic)
     
-    for key in MOCK_QUIZ_DATASETS:
-        if key in norm or norm in key:
-            return MOCK_QUIZ_DATASETS[key]
+    for key, value in MOCK_QUIZ_DATASETS.items():
+        norm_key = normalize_topic_key(key)
+        if norm_key in norm or norm in norm_key:
+            return value
 
     display_title = topic.strip().title()
     return {
@@ -956,9 +969,10 @@ def generate_fallback_plan(topic: str, days: int = 2, hours_per_day: int = 3) ->
     """Return pre-built mock or dynamically generated revision plan."""
     norm = normalize_topic_key(topic)
     
-    for key in MOCK_PLAN_DATASETS:
-        if key in norm or norm in key:
-            return MOCK_PLAN_DATASETS[key]
+    for key, value in MOCK_PLAN_DATASETS.items():
+        norm_key = normalize_topic_key(key)
+        if norm_key in norm or norm in norm_key:
+            return value
 
     display_title = topic.strip().title()
     schedule = []

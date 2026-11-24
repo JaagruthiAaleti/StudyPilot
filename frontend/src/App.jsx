@@ -69,8 +69,10 @@ export default function App() {
     setIsLoading(true);
     setCurrentTopic(targetTopic);
 
-    // Clear previous quiz data
+    // Clear previous quiz data and stale data from other topics
     setQuizData(null);
+    if (studyData && studyData.topic !== targetTopic) setStudyData(null);
+    if (planData && planData.topic !== targetTopic) setPlanData(null);
 
     try {
       const result = await fetchQuiz(targetTopic, difficulty);
@@ -92,8 +94,10 @@ export default function App() {
     setIsLoading(true);
     setCurrentTopic(targetTopic);
 
-    // Clear previous plan data
+    // Clear previous plan data and stale data from other topics
     setPlanData(null);
+    if (studyData && studyData.topic !== targetTopic) setStudyData(null);
+    if (quizData && quizData.topic !== targetTopic) setQuizData(null);
 
     try {
       const result = await fetchRevisionPlan(targetTopic, days, hoursPerDay);

@@ -114,19 +114,25 @@ Keep all language crystal clear, educational, precise, and authoritative.
 def _get_gemini_client():
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key or api_key == "your_gemini_api_key_here":
+        logger.warning(f"GEMINI_API_KEY not configured. Key present: {bool(api_key)}, Key value placeholder: {api_key == 'your_gemini_api_key_here' if api_key else 'N/A'}")
         return None
+    
+    logger.info(f"GEMINI_API_KEY found (length={len(api_key)}, prefix={api_key[:10]}...)")
     
     try:
         from google import genai
-        return genai.Client(api_key=api_key)
+        client = genai.Client(api_key=api_key)
+        logger.info("Successfully initialized google-genai Client")
+        return client
     except Exception as e:
-        logger.warning(f"Could not initialize google-genai client: {e}")
+        logger.warning(f"Could not initialize google-genai client: {type(e).__name__}: {e}")
         try:
             import google.generativeai as genai_old
             genai_old.configure(api_key=api_key)
+            logger.info("Successfully initialized legacy google.generativeai client")
             return ("legacy", genai_old)
         except Exception as e2:
-            logger.warning(f"Could not initialize google.generativeai client: {e2}")
+            logger.warning(f"Could not initialize google.generativeai client: {type(e2).__name__}: {e2}")
             return None
 
 
@@ -175,6 +181,8 @@ def generate_study_material(topic: str, difficulty: str = "Intermediate", mode: 
     if not client_info:
         logger.info("Using mock dataset fallback for study material (API Key not set or unavailable).")
         result = generate_fallback_study(topic, difficulty, mode)
+        result["_fallback"] = True
+        result["_error"] = "Gemini API key not configured or invalid"
         print(f"[AI SERVICE] RESPONSE TOPIC (FALLBACK STUDY): '{result.get('topic')}'")
         return result
 
@@ -212,10 +220,9 @@ def generate_study_material(topic: str, difficulty: str = "Intermediate", mode: 
         print(f"[AI SERVICE] RESPONSE TOPIC (LIVE STUDY): '{data.get('topic')}'")
         return data
     except Exception as e:
-        logger.error(f"Error calling Gemini API for study material: {e}. Falling back to mock data.")
-        result = generate_fallback_study(topic, difficulty, mode)
-        print(f"[AI SERVICE] RESPONSE TOPIC (FALLBACK STUDY): '{result.get('topic')}'")
-        return result
+        logger.error(f"Error calling Gemini API for study material: {e}")
+        print(f"[AI SERVICE] GEMINI API ERROR (STUDY): {type(e).__name__}: {e}")
+        raise RuntimeError(f"AI study material generation failed: {type(e).__name__}: {e}") from e
 
 
 def generate_quiz(topic: str, difficulty: str = "Intermediate") -> dict:
@@ -225,6 +232,8 @@ def generate_quiz(topic: str, difficulty: str = "Intermediate") -> dict:
     if not client_info:
         logger.info("Using mock dataset fallback for quiz (API Key not set or unavailable).")
         result = normalize_quiz_response(generate_fallback_quiz(topic, difficulty))
+        result["_fallback"] = True
+        result["_error"] = "Gemini API key not configured or invalid"
         print(f"[AI SERVICE] RESPONSE TOPIC (FALLBACK QUIZ): '{result.get('topic')}' | NUMBER OF QUESTIONS: {len(result.get('questions', []))}")
         return result
 
@@ -282,10 +291,9 @@ def generate_quiz(topic: str, difficulty: str = "Intermediate") -> dict:
         print(f"[AI SERVICE] RESPONSE TOPIC (LIVE QUIZ): '{normalized_data.get('topic')}' | NUMBER OF QUESTIONS: {len(normalized_data.get('questions', []))}")
         return normalized_data
     except Exception as e:
-        logger.error(f"Error calling Gemini API for quiz: {e}. Falling back to mock quiz.")
-        result = normalize_quiz_response(generate_fallback_quiz(topic, difficulty))
-        print(f"[AI SERVICE] RESPONSE TOPIC (FALLBACK QUIZ): '{result.get('topic')}' | NUMBER OF QUESTIONS: {len(result.get('questions', []))}")
-        return result
+        logger.error(f"Error calling Gemini API for quiz: {e}")
+        print(f"[AI SERVICE] GEMINI API ERROR (QUIZ): {type(e).__name__}: {e}")
+        raise RuntimeError(f"AI quiz generation failed: {type(e).__name__}: {e}") from e
 
 
 def generate_revision_plan(topic: str, days: int = 2, hours_per_day: int = 3) -> dict:
@@ -295,6 +303,8 @@ def generate_revision_plan(topic: str, days: int = 2, hours_per_day: int = 3) ->
     if not client_info:
         logger.info("Using mock dataset fallback for plan (API Key not set or unavailable).")
         result = generate_fallback_plan(topic, days, hours_per_day)
+        result["_fallback"] = True
+        result["_error"] = "Gemini API key not configured or invalid"
         print(f"[AI SERVICE] RESPONSE TOPIC (FALLBACK PLAN): '{result.get('topic')}'")
         return result
 
@@ -328,7 +338,6 @@ def generate_revision_plan(topic: str, days: int = 2, hours_per_day: int = 3) ->
         print(f"[AI SERVICE] RESPONSE TOPIC (LIVE PLAN): '{data.get('topic')}'")
         return data
     except Exception as e:
-        logger.error(f"Error calling Gemini API for plan: {e}. Falling back to mock plan.")
-        result = generate_fallback_plan(topic, days, hours_per_day)
-        print(f"[AI SERVICE] RESPONSE TOPIC (FALLBACK PLAN): '{result.get('topic')}'")
-        return result
+        logger.error(f"Error calling Gemini API for plan: {e}")
+        print(f"[AI SERVICE] GEMINI API ERROR (PLAN): {type(e).__name__}: {e}")
+        raise RuntimeError(f"AI revision plan generation failed: {type(e).__name__}: {e}") from e

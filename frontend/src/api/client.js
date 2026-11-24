@@ -24,7 +24,8 @@ export async function fetchStudyMaterial(topic, difficulty = 'Intermediate', mod
 
   if (!res.ok) {
     const errData = await res.json().catch(() => ({}));
-    throw new Error(errData.error || 'Failed to generate study material.');
+    const msg = errData.details ? `${errData.error}: ${errData.details}` : (errData.error || 'Failed to generate study material.');
+    throw new Error(msg);
   }
 
   return await res.json();
@@ -39,7 +40,8 @@ export async function fetchQuiz(topic, difficulty = 'Intermediate') {
 
   if (!res.ok) {
     const errData = await res.json().catch(() => ({}));
-    throw new Error(errData.error || 'Failed to generate quiz.');
+    const msg = errData.details ? `${errData.error}: ${errData.details}` : (errData.error || 'Failed to generate quiz.');
+    throw new Error(msg);
   }
 
   return await res.json();
@@ -54,7 +56,8 @@ export async function fetchRevisionPlan(topic, days = 2, hoursPerDay = 3) {
 
   if (!res.ok) {
     const errData = await res.json().catch(() => ({}));
-    throw new Error(errData.error || 'Failed to generate revision plan.');
+    const msg = errData.details ? `${errData.error}: ${errData.details}` : (errData.error || 'Failed to generate revision plan.');
+    throw new Error(msg);
   }
 
   return await res.json();

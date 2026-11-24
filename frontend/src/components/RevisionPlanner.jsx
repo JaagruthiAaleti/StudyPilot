@@ -10,6 +10,13 @@ export default function RevisionPlanner({ topic, planData, onFetchPlan, onStudyT
   // Local completion state for schedule session items
   const [completionMap, setCompletionMap] = useState({});
 
+  // Sync inputTopic when parent topic changes
+  useEffect(() => {
+    if (topic) {
+      setInputTopic(topic);
+    }
+  }, [topic]);
+
   useEffect(() => {
     // Reset completion status when new plan loads
     const initialMap = {};
