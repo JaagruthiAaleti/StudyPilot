@@ -143,6 +143,16 @@ export default function QuizView({ topic, quizData, onFetchQuiz, onStudyTopic, i
         </div>
       )}
 
+      {!isLoading && !isCompleted && !currentQuestion && (
+        <div className="glass-card quiz-empty-state">
+          <div className="empty-state-icon">
+            <HelpCircle size={23} />
+          </div>
+          <h2>Your next topic, put to the test.</h2>
+          <p>Enter a subject above to build a focused multiple-choice quiz and check what you know.</p>
+        </div>
+      )}
+
       {/* Active Quiz Runner */}
       {!isLoading && !isCompleted && currentQuestion && (
         <div className="glass-card quiz-runner-card animate-slide-up">
@@ -171,16 +181,16 @@ export default function QuizView({ topic, quizData, onFetchQuiz, onStudyTopic, i
                 const isSelected = selectedAnswers[currentIdx] === optIdx;
                 const optionLetters = ['A', 'B', 'C', 'D'];
                 return (
-                  <div
+                  <button
                     key={optIdx}
                     className={`option-card ${isSelected ? 'selected' : ''}`}
                     onClick={() => handleSelectOption(optIdx)}
-                    role="button"
-                    tabIndex={0}
+                    type="button"
+                    aria-pressed={isSelected}
                   >
                     <span className="option-letter">{optionLetters[optIdx]}</span>
                     <span className="option-text">{optionText}</span>
-                  </div>
+                  </button>
                 );
               })}
             </div>

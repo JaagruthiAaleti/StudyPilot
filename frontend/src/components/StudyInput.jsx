@@ -75,6 +75,7 @@ export default function StudyInput({ onGenerate, isLoading }) {
                     type="button"
                     className={`segment-btn ${difficulty === level ? 'active' : ''}`}
                     onClick={() => setDifficulty(level)}
+                    aria-pressed={difficulty === level}
                   >
                     {level}
                   </button>
@@ -96,6 +97,7 @@ export default function StudyInput({ onGenerate, isLoading }) {
                     type="button"
                     className={`segment-btn ${mode === id ? 'active' : ''}`}
                     onClick={() => setMode(id)}
+                    aria-pressed={mode === id}
                   >
                     <Icon size={14} />
                     <span>{id}</span>

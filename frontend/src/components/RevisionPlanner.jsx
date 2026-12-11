@@ -144,6 +144,16 @@ export default function RevisionPlanner({ topic, planData, onFetchPlan, onStudyT
         </div>
       )}
 
+      {!isLoading && !planData && (
+        <div className="glass-card planner-empty-state">
+          <div className="empty-state-icon">
+            <Calendar size={22} />
+          </div>
+          <h2>A little structure goes a long way.</h2>
+          <p>Set your time below to create a day-by-day revision plan you can track as you go.</p>
+        </div>
+      )}
+
       {/* Plan Timeline Display */}
       {!isLoading && planData && (
         <div className="plan-display-wrap animate-slide-up">
@@ -189,31 +199,31 @@ export default function RevisionPlanner({ topic, planData, onFetchPlan, onStudyT
                   {dayCard.sessions?.map((session) => {
                     const isDone = !!completionMap[session.id];
                     return (
-                      <div
+                      <button
                         key={session.id}
                         className={`session-item ${isDone ? 'completed' : ''}`}
                         onClick={() => toggleSessionComplete(session.id)}
-                        role="button"
-                        tabIndex={0}
+                        type="button"
+                        aria-pressed={isDone}
                       >
-                        <div className="checkbox-wrap">
+                        <span className="checkbox-wrap">
                           {isDone ? (
                             <CheckSquare size={20} className="check-icon checked" />
                           ) : (
                             <Square size={20} className="check-icon unchecked" />
                           )}
-                        </div>
+                        </span>
 
-                        <div className="session-content">
-                          <div className="session-time-row">
+                        <span className="session-content">
+                          <span className="session-time-row">
                             <span className="session-time">{session.time}</span>
                             <span className={`priority-tag priority-${(session.priority || 'Medium').toLowerCase()}`}>
                               {session.priority || 'Medium'} Priority
                             </span>
-                          </div>
-                          <h4 className="session-title">{session.topic}</h4>
-                        </div>
-                      </div>
+                          </span>
+                          <span className="session-title">{session.topic}</span>
+                        </span>
+                      </button>
                     );
                   })}
                 </div>

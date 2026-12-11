@@ -7,21 +7,27 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
     <header className="navbar-header">
       <div className="container navbar-container">
         {/* Brand Logo */}
-        <div className="navbar-brand" onClick={() => setActiveTab('study')} role="button" tabIndex={0}>
-          <div className="logo-icon-wrap">
+        <button
+          className="navbar-brand"
+          onClick={() => setActiveTab('study')}
+          type="button"
+          aria-label="StudyPilot home"
+        >
+          <span className="logo-icon-wrap">
             <Compass className="logo-icon" />
-          </div>
-          <div className="logo-text-wrap">
+          </span>
+          <span className="logo-text-wrap">
             <span className="logo-title">Study<span className="logo-highlight">Pilot</span></span>
-          </div>
-        </div>
+          </span>
+        </button>
 
         {/* Center Nav Links */}
-        <nav className="navbar-nav">
+        <nav className="navbar-nav" aria-label="Main navigation">
           <button
             className={`nav-btn ${activeTab === 'study' ? 'active' : ''}`}
             onClick={() => setActiveTab('study')}
             type="button"
+            aria-current={activeTab === 'study' ? 'page' : undefined}
           >
             <BookOpen size={17} />
             <span>Study</span>
@@ -31,6 +37,7 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
             className={`nav-btn ${activeTab === 'quiz' ? 'active' : ''}`}
             onClick={() => setActiveTab('quiz')}
             type="button"
+            aria-current={activeTab === 'quiz' ? 'page' : undefined}
           >
             <HelpCircle size={17} />
             <span>Quiz</span>
@@ -40,6 +47,7 @@ export default function Navbar({ activeTab, setActiveTab, apiStatus }) {
             className={`nav-btn ${activeTab === 'revision' ? 'active' : ''}`}
             onClick={() => setActiveTab('revision')}
             type="button"
+            aria-current={activeTab === 'revision' ? 'page' : undefined}
           >
             <Calendar size={17} />
             <span>Revision</span>

@@ -1,84 +1,85 @@
 .loading-container {
-  padding: 5rem 0;
   display: flex;
   justify-content: center;
+  padding: clamp(3rem, 10vh, 6rem) 0;
 }
 
 .loading-card {
-  width: 100%;
-  max-width: 600px;
-  padding: 3.5rem 2.5rem;
-  text-align: center;
   display: flex;
+  width: 100%;
+  max-width: 640px;
   flex-direction: column;
   align-items: center;
+  padding: clamp(2rem, 6vw, 3.5rem);
+  text-align: center;
 }
 
 .pulse-orb-wrap {
-  margin-bottom: 2rem;
+  margin-bottom: 1.35rem;
 }
 
 .pulse-orb {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: var(--accent-gradient);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 35px var(--accent-glow);
-  animation: pulseGlow 2s infinite ease-in-out;
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border: 1px solid #d8e4da;
+  border-radius: 18px;
+  background: var(--sage-wash);
+  color: var(--sage);
+  animation: softPulse 1.8s ease-in-out infinite;
 }
 
 .orb-icon {
-  color: #FFFFFF;
+  width: 29px;
+  height: 29px;
 }
 
 .loading-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1.3rem, 4vw, 1.65rem);
+  overflow-wrap: anywhere;
 }
 
 .loading-step-box {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 1.1rem;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  margin-bottom: 2rem;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.83rem;
 }
 
 .sparkle-anim {
-  color: var(--accent-primary);
+  color: var(--terracotta);
   animation: spin 3s linear infinite;
 }
 
 .loading-progress-bar {
-  width: 100%;
-  max-width: 380px;
-  height: 6px;
-  background: var(--bg-secondary);
-  border-radius: var(--radius-full);
-  overflow: hidden;
   position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: #eeece5;
 }
 
 .loading-progress-shimmer {
-  width: 50%;
-  height: 100%;
-  background: var(--accent-gradient);
-  border-radius: var(--radius-full);
   position: absolute;
-  animation: shimmerMove 1.5s infinite ease-in-out;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sage);
+  animation: shimmerMove 1.6s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
 }
 
 @keyframes shimmerMove {
-  0% { left: -50%; width: 30%; }
-  50% { width: 60%; }
-  100% { left: 100%; width: 30%; }
+  0% { left: -40%; }
+  100% { left: 100%; }
 }
